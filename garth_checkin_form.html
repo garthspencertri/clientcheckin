@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Weekly Check-In | Garth Spencer Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2f45;
+    --navy-light: #243b55;
+    --red: #29ABE2;
+    --red-dark: #1a8fbf;
+    --gold: #f4a261;
+    --white: #f8f9fa;
+    --grey: #adb5bd;
+    --grey-light: #e9ecef;
+    --green: #2dc653;
+    --amber: #f4a261;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(160deg, var(--navy-mid) 0%, var(--navy) 100%);
+    padding: 32px 20px 24px;
+    text-align: center;
+    border-bottom: 3px solid var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(230,57,70,0.08);
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--white);
+  }
+  .header h1 span { color: var(--red); }
+  .header p {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--grey);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .header-meta {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  .header-meta span {
+    font-size: 11px;
+    color: var(--grey);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .header-meta span::before {
+    content: '●';
+    color: var(--red);
+    font-size: 8px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--navy-mid);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--grey);
+    margin-bottom: 6px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── FORM CONTAINER ── */
+  .form-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--navy-mid);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-top: 16px;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: border-color 0.2s;
+  }
+  .q-card:focus-within {
+    border-color: rgba(230,57,70,0.4);
+  }
+  .q-number {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 6px;
+  }
+  .q-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--grey);
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  /* ── TEXT INPUT ── */
+  input[type="text"] {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  input[type="text"]:focus {
+    border-color: var(--red);
+    background: rgba(230,57,70,0.06);
+  }
+  input[type="text"]::placeholder { color: var(--grey); }
+
+  /* ── SLIDER ── */
+  .slider-wrap { position: relative; }
+  .slider-val-display {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .slider-val-display .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--white);
+    transition: color 0.3s;
+  }
+  .slider-val-display .num-label {
+    font-size: 11px;
+    color: var(--grey);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.12);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 4px rgba(230,57,70,0.2);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  input[type="range"]:active::-webkit-slider-thumb {
+    box-shadow: 0 0 0 8px rgba(230,57,70,0.25);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--red);
+    border: none;
+    cursor: pointer;
+  }
+
+  .slider-endpoints {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--grey);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ── YES/NO TOGGLE ── */
+  .toggle-wrap {
+    display: flex;
+    gap: 12px;
+  }
+  .toggle-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: var(--grey);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toggle-btn.selected-yes {
+    background: rgba(230,57,70,0.15);
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .toggle-btn.selected-no {
+    background: rgba(45,198,83,0.12);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* ── TEXTAREA ── */
+  textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+    resize: none;
+    min-height: 90px;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  textarea:focus {
+    border-color: var(--red);
+    background: rgba(230,57,70,0.06);
+  }
+  textarea::placeholder { color: var(--grey); font-weight: 300; }
+
+  /* ── NIGGLE DETAIL — conditionally shown ── */
+  .niggle-detail {
+    margin-top: 14px;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease, opacity 0.3s;
+    opacity: 0;
+  }
+  .niggle-detail.visible {
+    max-height: 200px;
+    opacity: 1;
+  }
+
+  /* ── SUBMIT BUTTON ── */
+  .submit-btn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(230,57,70,0.35);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .submit-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(230,57,70,0.3);
+  }
+
+  /* ── SUCCESS STATE ── */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .success-screen.visible { display: block; }
+  .success-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+    animation: pop 0.4s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .success-screen h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .success-screen p {
+    color: var(--grey);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  /* ── WHATSAPP SUMMARY BOX ── */
+  .wa-box {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+  .wa-box-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .wa-summary-text {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--white);
+    white-space: pre-wrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .copy-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .copy-btn:active { background: rgba(255,255,255,0.12); }
+  .copy-btn.copied {
+    background: rgba(45,198,83,0.15);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .wa-open-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #25D366;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wa-open-btn:active { opacity: 0.85; }
+
+  .footer-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-tag">Weekly Check-In</div>
+  <h1>GARTH <span>SPENCER</span><br>COACHING</h1>
+  <p>Submit every Sunday evening.<br>I'll have your week prescribed by end of Tuesday.</p>
+  <div class="header-meta">
+    <span>2 minutes</span>
+    <span>7 questions</span>
+    <span>Sunday evenings</span>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span id="progressLabel">Question 1 of 7</span>
+    <span id="progressPct">0%</span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-wrap" id="formWrap">
+
+  <!-- Q1: Name -->
+  <div class="q-card">
+    <div class="q-number">Question 01</div>
+    <div class="q-label">What's your name?</div>
+    <input type="text" id="q1" placeholder="First name is fine" autocomplete="given-name" inputmode="text">
+  </div>
+
+  <!-- Q2: Fatigue -->
+  <div class="q-card">
+    <div class="q-number">Question 02</div>
+    <div class="q-label">How's your fatigue this week?</div>
+    <div class="q-hint">1 = fresh as a daisy. 10 = running on empty.</div>
+    <div class="slider-val-display">
+      <div class="big-num" id="fatigueNum">5</div>
+      <div class="num-label">out of 10</div>
+    </div>
+    <div class="slider-wrap">
+      <input type="range" id="q2" min="1" max="10" value="5"
+        oninput="updateSlider('q2','fatigueNum',this.value,'fatigue')">
+      <div class="slider-endpoints"><span>1 — Fresh</span><span>10 — Wiped out</span></div>
+    </div>
+  </div>
+
+  <!-- Q3: Sleep -->
+  <div class="q-card">
+    <div class="q-number">Question 03</div>
+    <div class="q-label">How's your sleep quality been?</div>
+    <div class="q-hint">1 = terrible, broken nights. 10 = deep, restorative, waking up restored.</div>
+    <div class="slider-val-display">
+      <div class="big-num" id="sleepNum">5</div>
+      <div class="num-label">out of 10</div>
+    </div>
+    <div class="slider-wrap">
+      <input type="range" id="q3" min="1" max="10" value="5"
+        oninput="updateSlider('q3','sleepNum',this.value,'sleep')">
+      <div class="slider-endpoints"><span>1 — Terrible</span><span>10 — Perfect</span></div>
+    </div>
+  </div>
+
+  <!-- Q4: Stress -->
+  <div class="q-card">
+    <div class="q-number">Question 04</div>
+    <div class="q-label">Stress levels this week?</div>
+    <div class="q-hint">Work, family, life — all of it. 1 = completely chilled. 10 = overwhelmed.</div>
+    <div class="slider-val-display">
+      <div class="big-num" id="stressNum">5</div>
+      <div class="num-label">out of 10</div>
+    </div>
+    <div class="slider-wrap">
+      <input type="range" id="q4" min="1" max="10" value="5"
+        oninput="updateSlider('q4','stressNum',this.value,'stress')">
+      <div class="slider-endpoints"><span>1 — Chilled</span><span>10 — Overwhelmed</span></div>
+    </div>
+  </div>
+
+  <!-- Q5: Niggles -->
+  <div class="q-card">
+    <div class="q-number">Question 05</div>
+    <div class="q-label">Any physical niggles, soreness or discomfort?</div>
+    <div class="q-hint">Be honest — this is where I catch problems before they become injuries.</div>
+    <div class="toggle-wrap">
+      <button class="toggle-btn" id="btnYes" onclick="selectNiggle('Yes')">👎 Yes</button>
+      <button class="toggle-btn" id="btnNo"  onclick="selectNiggle('No')">👍 No</button>
+    </div>
+    <!-- Q6: Niggle detail — appears only if Yes -->
+    <div class="niggle-detail" id="nigglesDetail">
+      <div style="margin-top:0">
+        <div class="q-number" style="margin-top:14px">Question 06 — Detail</div>
+        <div class="q-label" style="margin-bottom:6px">Where is it and what does it feel like?</div>
+        <div class="q-hint">E.g. Right knee on the outside when climbing. Left calf tight first thing. The more specific the better.</div>
+        <textarea id="q6" placeholder="Describe the area and sensation..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7: Anything else -->
+  <div class="q-card">
+    <div class="q-number">Question 07</div>
+    <div class="q-label">Anything else I should know before prescribing your week?</div>
+    <div class="q-hint">Work trip? Big life event? Race anxiety? Low motivation? This is your chance to flag it.</div>
+    <textarea id="q7" placeholder="Or just type 'all good' if nothing to flag..."></textarea>
+  </div>
+
+  <button class="submit-btn" onclick="submitForm()">SUBMIT CHECK-IN →</button>
+
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✅</div>
+  <h2>CHECK-IN RECEIVED</h2>
+  <p>I'll review this Monday and have your Training Peaks prescribed by end of Tuesday.<br>Because I plan two weeks ahead, this shapes the next fortnight — not just this week.</p>
+
+  <div class="wa-box">
+    <div class="wa-box-label">📋 Your summary — send to Garth on WhatsApp</div>
+    <div class="wa-summary-text" id="waSummary"></div>
+  </div>
+
+  <button class="copy-btn" id="copyBtn" onclick="copySummary()">📋 Copy message to clipboard</button>
+  <a class="wa-open-btn" id="waLink" href="#" target="_blank">💬 Open in WhatsApp</a>
+
+  <p class="footer-note">Copied it? Just paste it straight into your WhatsApp chat with Garth.<br>See you Tuesday. 🏊🚴🏃</p>
+</div>
+
+<script>
+  let niggles = null;
+
+  function updateSlider(inputId, displayId, val, type) {
+    document.getElementById(displayId).textContent = val;
+    const num = document.getElementById(displayId);
+    // Colour coding
+    if (type === 'fatigue' || type === 'stress') {
+      num.style.color = val >= 8 ? '#29ABE2' : val >= 6 ? '#f4a261' : '#2dc653';
+    } else if (type === 'sleep') {
+      num.style.color = val <= 3 ? '#29ABE2' : val <= 5 ? '#f4a261' : '#2dc653';
+    }
+    updateProgress();
+  }
+
+  function selectNiggle(val) {
+    niggles = val;
+    document.getElementById('btnYes').className = 'toggle-btn' + (val === 'Yes' ? ' selected-yes' : '');
+    document.getElementById('btnNo').className  = 'toggle-btn' + (val === 'No'  ? ' selected-no'  : '');
+    const detail = document.getElementById('nigglesDetail');
+    if (val === 'Yes') {
+      detail.classList.add('visible');
+    } else {
+      detail.classList.remove('visible');
+      document.getElementById('q6').value = '';
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    let filled = 0;
+    if (document.getElementById('q1').value.trim()) filled++;
+    filled++; // sliders always have a value
+    filled++;
+    filled++;
+    if (niggles !== null) filled++;
+    if (document.getElementById('q7').value.trim()) filled++;
+    const pct = Math.round((filled / 7) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressLabel').textContent = `Question ${Math.min(filled+1,7)} of 7`;
+  }
+
+  document.getElementById('q1').addEventListener('input', updateProgress);
+  document.getElementById('q7').addEventListener('input', updateProgress);
+
+  function submitForm() {
+    const name    = document.getElementById('q1').value.trim();
+    const fatigue = document.getElementById('q2').value;
+    const sleep   = document.getElementById('q3').value;
+    const stress  = document.getElementById('q4').value;
+    const niggle6 = document.getElementById('q6').value.trim();
+    const other   = document.getElementById('q7').value.trim();
+
+    if (!name) { alert('Please enter your name before submitting.'); return; }
+    if (niggles === null) { alert('Please answer the niggles question (Q5).'); return; }
+
+    const today = new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+    const summary =
+`🏊 WEEKLY CHECK-IN
+${name} — ${today}
+
+📊 Scores
+Fatigue:  ${fatigue}/10
+Sleep:    ${sleep}/10
+Stress:   ${stress}/10
+
+🤕 Niggles: ${niggles}${niggles === 'Yes' && niggle6 ? '\n→ ' + niggle6 : ''}
+
+💬 Notes: ${other || 'Nothing to flag'}
+
+Submitted via check-in form ✓`;
+
+    document.getElementById('waSummary').textContent = summary;
+
+    // WhatsApp deep link — replace number with Garth's
+    const encoded = encodeURIComponent(summary);
+    // Replace 447455152679 with Garth's actual WhatsApp number (international format, no + or spaces)
+    document.getElementById('waLink').href = `https://wa.me/447455152679?text=${encoded}`;
+
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successScreen').classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function copySummary() {
+    const text = document.getElementById('waSummary').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✅ Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copy message to clipboard';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  }
+</script>
+</body>
+</html>
